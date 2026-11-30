@@ -89,4 +89,21 @@ public class MediaUploadController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(body);
     }
+
+    @DeleteMapping
+    @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Delete media file", description = "Deletes a stored media object from Cloudflare R2 by public URL or objectKey")
+    public ResponseEntity<Void> deleteMedia(
+            @RequestParam(value = "url", required = false) String url,
+            @RequestParam(value = "objectKey", required = false) String objectKey
+    ) {
+        String target = (objectKey != null && !objectKey.isBlank()) ? objectKey : url;
+        if (target == null || target.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+        if (r2MediaStorageService != null) {
+            r2MediaStorageService.delete(target);
+        }
+        return ResponseEntity.noContent().build();
+    }
 }

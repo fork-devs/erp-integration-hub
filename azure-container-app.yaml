@@ -1,6 +1,4 @@
-# =============================================================================
-# MANIFIESTO AZURE CONTAINER APPS (ACA) — ERP INTEGRATION HUB
-# =============================================================================
+# Azure Container Apps manifest for erp-integration-hub
 
 apiVersion: 2024-03-01
 location: eastus2
